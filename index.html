@@ -11,11 +11,12 @@
 <meta property="og:title" content="ZoCollab · Parent company of ZoCampus">
 <meta property="og:description" content="We design, build and run our own products. Our first, ZoCampus, runs schools and colleges.">
 <meta name="theme-color" content="#1A1366">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23271CC2'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' font-weight='700' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZoCollab Private Limited","url":"https://zocollab.com/","email":"pavan.reddy@zocollab.com","founder":{"@type":"Person","name":"Pavan Reddy"},"address":{"@type":"PostalAddress","addressLocality":"Tirupati","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"duns":"306929358"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ZoCollab Private Limited","url":"https://zocollab.com/","email":"pavan.reddy@zocollab.com","address":{"@type":"PostalAddress","addressLocality":"Tirupati","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"duns":"306929358"}</script>
 <style>
 html{scroll-behavior:smooth}body{margin:0;background:#0B0838;-webkit-font-smoothing:antialiased} a{color:inherit}
 @keyframes zcUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
@@ -39,6 +40,17 @@ html{scroll-behavior:smooth}body{margin:0;background:#0B0838;-webkit-font-smooth
 @media (max-width:640px){.zc-navlinks{display:none!important}.zc-menu{display:block}[style*="padding: 16px 32px 0"]{padding:12px 12px 0!important}[style*="padding: 176px 32px 120px"]{padding:112px 20px 64px!important;gap:36px!important}.zc-vis{width:300px!important}.zc-chip-l{left:0!important;top:24px!important}.zc-chip-r{right:0!important;top:auto!important;bottom:-6px!important}.zc-chip-b{left:0!important;bottom:44px!important}[style*="padding: 120px 32px 40px"],[style*="padding: 100px 32px 40px"]{padding:64px 20px 16px!important}[style*="padding: 100px 32px 100px"]{padding:56px 20px 64px!important}[style*="padding: 56px"],[style*="padding: 64px 56px"]{padding:32px 20px!important}[style*="padding: 30px 36px"]{padding:24px 20px!important}#contact a.zc-btn{font-size:15px!important;overflow-wrap:anywhere}.zc-wm-bg{display:none}footer [style*="32px"]{padding-left:20px!important;padding-right:20px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+html.js .zc-up,html.js .zc-bar{animation-play-state:paused}html.js .zc-up.in,html.js .zc-bar.in{animation-play-state:running}
+.zc-marq:hover>div{animation-play-state:paused}
+.zc-card:hover{transform:perspective(900px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.zc-vis{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.zc-spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(255,255,255,.12),transparent 60%)}
+.zc-mod{cursor:pointer;font-family:inherit;color:inherit;transition:background .25s,border-color .25s,color .25s,transform .25s}.zc-mod:hover{transform:translateY(-2px)}.zc-mod[aria-selected="true"]{background:#FFFFFF!important;color:#1A1366!important;border-color:#FFFFFF!important}
+.zc-detail{transition:opacity .25s}.zc-detail.swap{opacity:0}
+nav.zc-scrolled>div{box-shadow:0 18px 50px -14px rgba(8,5,40,.85)!important}.zc-link.active{color:#fff;background:rgba(255,255,255,.14)}
+.zc-top{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#F5A524;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}.zc-top.show{opacity:1;transform:none;pointer-events:auto}
+.zc-copy{flex:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#FFFFFF;border-radius:18px;padding:0 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px;transition:background .25s}.zc-copy:hover{background:rgba(255,255,255,.2)}
+@media (max-width:640px){.zc-copy{display:none}}
 .zc-wm{background:url(Zocollab_Full%20name_2.png) 50% 46.1%/120.2% auto no-repeat}
 .zc-cap{display:block;aspect-ratio:969/1197;background:url(Zocampus%20Logo%20short_1.png) 41.97% 46.2%/180.9% auto no-repeat}
 </style>
@@ -49,6 +61,7 @@ html{scroll-behavior:smooth}body{margin:0;background:#0B0838;-webkit-font-smooth
 <!-- HERO -->
 <header id="top" style="position: relative; background: radial-gradient(1200px 600px at 85% 10%, #3B2EE8 0%, transparent 60%), linear-gradient(160deg, #1A1366 0%, #271CC2 55%, #120C78 100%); color: #FFFFFF; overflow: hidden">
 <div class="zc-grid" aria-hidden="true" style="position: absolute; inset: 0; opacity: .7"></div>
+<div class="zc-spot" aria-hidden="true"></div>
 <div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #F5A524; filter: blur(140px); opacity: .28; left: -160px; bottom: -220px; animation: zcOrb 14s ease-in-out infinite"></div>
 <div aria-hidden="true" style="position: absolute; width: 460px; height: 460px; border-radius: 50%; background: #6C63FF; filter: blur(120px); opacity: .45; right: 5%; top: -160px; animation: zcOrb 18s ease-in-out infinite reverse"></div>
 
@@ -115,7 +128,7 @@ We build software<br>for India's<br>
 </header>
 
 <!-- MARQUEE -->
-<div style="background: #F5A524; color: #120C3D; overflow: hidden; border-top: 1px solid rgba(0,0,0,.08)">
+<div class="zc-marq" style="background: #F5A524; color: #120C3D; overflow: hidden; border-top: 1px solid rgba(0,0,0,.08)">
 <div style="display: flex; width: max-content; animation: zcMarq 32s linear infinite; padding: 18px 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.01em; white-space: nowrap">
 <div style="display: flex; gap: 40px; padding-right: 40px; align-items: center">
 <span>Built in India</span><span aria-hidden="true">✦</span><span>ZoCampus is live</span><span aria-hidden="true">✦</span><span>Web, Android and iPhone</span><span aria-hidden="true">✦</span><span>English, Telugu, Hindi, Kannada, Tamil</span><span aria-hidden="true">✦</span><span>More products on the way</span><span aria-hidden="true">✦</span>
@@ -175,15 +188,16 @@ We build software<br>for India's<br>
 </div>
 <h3 style="margin: 32px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.03em">The whole institution,<br><span style="color: #F5A524">on one screen.</span></h3>
 <p style="margin: 18px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.82)">A school and college ERP for Class 1 to graduation. Admissions, attendance, fees, exams, payroll, transport and parent communication, all in one system.</p>
-<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
-<span class="zc-up" style="animation-delay: .1s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Admissions</span>
-<span class="zc-up" style="animation-delay: .18s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Attendance</span>
-<span class="zc-up" style="animation-delay: .26s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Fees</span>
-<span class="zc-up" style="animation-delay: .34s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Exams</span>
-<span class="zc-up" style="animation-delay: .42s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Payroll</span>
-<span class="zc-up" style="animation-delay: .5s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Transport</span>
-<span class="zc-up" style="animation-delay: .58s; padding: 9px 16px; border-radius: 999px; background: #F5A524; color: #120C3D; font-size: 14px; font-weight: 600">Ask AI</span>
+<div role="tablist" aria-label="ZoCampus modules" style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px">
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="true" aria-controls="zc-mod-detail" data-d="Track every enquiry from the first call to admission, with follow-ups and a document checklist." style="animation-delay: 0.10s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Admissions</button>
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="false" aria-controls="zc-mod-detail" data-d="Teachers mark attendance on their phone, and parents get an alert when a child is absent." style="animation-delay: 0.18s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Attendance</button>
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="false" aria-controls="zc-mod-detail" data-d="See what is collected and what is pending, and remind every parent in one tap." style="animation-delay: 0.26s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Fees</button>
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="false" aria-controls="zc-mod-detail" data-d="Enter exam marks for every class and share results with parents." style="animation-delay: 0.34s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Exams</button>
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="false" aria-controls="zc-mod-detail" data-d="Run staff salaries, payslips and leave approvals in one place." style="animation-delay: 0.42s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Payroll</button>
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="false" aria-controls="zc-mod-detail" data-d="Manage bus routes, with live GPS so parents know where the bus is." style="animation-delay: 0.50s; padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.22); font-size: 14px; font-weight: 500">Transport</button>
+<button class="zc-mod zc-up" type="button" role="tab" aria-selected="false" aria-controls="zc-mod-detail" data-d="Ask a question in plain words and get the number straight from your school data." style="animation-delay: 0.58s; padding: 9px 16px; border-radius: 999px; background: #F5A524; color: #120C3D; border: 1px solid #F5A524; font-size: 14px; font-weight: 600">Ask AI</button>
 </div>
+<p id="zc-mod-detail" class="zc-detail" role="tabpanel" aria-live="polite" style="margin: 16px 0 0; max-width: 560px; padding: 14px 18px; border-radius: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.92)">Track every enquiry from the first call to admission, with follow-ups and a document checklist.</p>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 32px">
 <div><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #F5A524">FOR</p><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600">Schools and colleges</p></div>
 <div><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #F5A524">ON</p><p style="margin: 6px 0 0; font-size: 17px; font-weight: 600">Web, Android, iPhone</p></div>
@@ -198,9 +212,9 @@ We build software<br>for India's<br>
 <span style="font-size: 11px; font-weight: 600; letter-spacing: .12em; color: rgba(255,255,255,.6)">SAMPLE</span>
 </div>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 18px">
-<div><p style="margin: 0 0 8px; font-size: 14px; color: rgba(255,255,255,.78)">Attendance marked</p><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden"><div style="width: 92%; height: 100%; border-radius: 99px; background: #34D399; transform-origin: left; animation: zcBar 1.6s cubic-bezier(.22,1,.36,1) .4s backwards"></div></div></div>
-<div><p style="margin: 0 0 8px; font-size: 14px; color: rgba(255,255,255,.78)">Fees collected</p><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden"><div style="width: 68%; height: 100%; border-radius: 99px; background: #F5A524; transform-origin: left; animation: zcBar 1.6s cubic-bezier(.22,1,.36,1) .6s backwards"></div></div></div>
-<div><p style="margin: 0 0 8px; font-size: 14px; color: rgba(255,255,255,.78)">Syllabus covered</p><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden"><div style="width: 61%; height: 100%; border-radius: 99px; background: #A5A0FF; transform-origin: left; animation: zcBar 1.6s cubic-bezier(.22,1,.36,1) .8s backwards"></div></div></div>
+<div><p style="margin: 0 0 8px; font-size: 14px; color: rgba(255,255,255,.78); display: flex; justify-content: space-between">Attendance marked<span class="zc-num" data-to="92" style="font-weight: 600; color: #FFFFFF">92%</span></p><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden"><div class="zc-bar" style="width: 92%; height: 100%; border-radius: 99px; background: #34D399; transform-origin: left; animation: zcBar 1.6s cubic-bezier(.22,1,.36,1) .4s backwards"></div></div></div>
+<div><p style="margin: 0 0 8px; font-size: 14px; color: rgba(255,255,255,.78); display: flex; justify-content: space-between">Fees collected<span class="zc-num" data-to="68" style="font-weight: 600; color: #FFFFFF">68%</span></p><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden"><div class="zc-bar" style="width: 68%; height: 100%; border-radius: 99px; background: #F5A524; transform-origin: left; animation: zcBar 1.6s cubic-bezier(.22,1,.36,1) .6s backwards"></div></div></div>
+<div><p style="margin: 0 0 8px; font-size: 14px; color: rgba(255,255,255,.78); display: flex; justify-content: space-between">Syllabus covered<span class="zc-num" data-to="61" style="font-weight: 600; color: #FFFFFF">61%</span></p><div style="height: 10px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden"><div class="zc-bar" style="width: 61%; height: 100%; border-radius: 99px; background: #A5A0FF; transform-origin: left; animation: zcBar 1.6s cubic-bezier(.22,1,.36,1) .8s backwards"></div></div></div>
 </div>
 </div>
 <div style="align-self: flex-end; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 18px; background: #FFFFFF; color: #0E0B2E; box-shadow: 0 24px 50px -20px rgba(0,0,0,.5); animation: zcBob 6s ease-in-out infinite 1s">
@@ -237,7 +251,7 @@ We build software<br>for India's<br>
 <p style="margin: 18px 0 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,.82)">For ZoCampus demos, partnerships or anything else about ZoCollab.</p>
 </div>
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<a class="zc-btn" href="mailto:pavan.reddy@zocollab.com" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 18px; background: #FFFFFF; color: #1A1366; text-decoration: none; font-weight: 600; font-size: 17px">pavan.reddy@zocollab.com<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="#1A1366" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<div style="display: flex; gap: 10px"><a class="zc-btn" href="mailto:pavan.reddy@zocollab.com" style="flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 18px; background: #FFFFFF; color: #1A1366; text-decoration: none; font-weight: 600; font-size: 17px">pavan.reddy@zocollab.com<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="#1A1366" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><button class="zc-copy" type="button" data-copy="pavan.reddy@zocollab.com" aria-label="Copy email address">Copy</button></div>
 <a class="zc-btn" href="https://wa.me/919494548054" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 18px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">WhatsApp +91 94945 48054<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a class="zc-btn" href="https://zocollab.com" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-radius: 18px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">zocollab.com<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </div>
@@ -245,7 +259,6 @@ We build software<br>for India's<br>
 <div style="position: relative; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.18); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
 <div><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: rgba(255,255,255,.6)">COMPANY</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 600">ZoCollab Private Limited</p></div>
 <div><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: rgba(255,255,255,.6)">BASED IN</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 600">Tirupati, Andhra Pradesh</p></div>
-<div><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: rgba(255,255,255,.6)">FOUNDER</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 600">Pavan Reddy</p></div>
 <div><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: rgba(255,255,255,.6)">D-U-N-S</p><p style="margin: 6px 0 0; font-size: 16px; font-weight: 600">306929358</p></div>
 </div>
 </div>
@@ -263,6 +276,29 @@ We build software<br>for India's<br>
 </footer>
 
 </div>
-<script>document.querySelectorAll(".zc-menu a").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})});</script>
+<button class="zc-top" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="#120C3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<script>
+(function(){
+var d=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+d.querySelectorAll('.zc-menu a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open')})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+d.querySelectorAll('.zc-up,.zc-bar').forEach(function(el){io.observe(el)});
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,to=+el.getAttribute('data-to');if(rm)return;var t0=0;function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+'%';if(p<1)requestAnimationFrame(step)}el.textContent='0%';requestAnimationFrame(step)})},{threshold:.5});
+d.querySelectorAll('.zc-num').forEach(function(el){cio.observe(el)});
+var mods=[].slice.call(d.querySelectorAll('.zc-mod')),det=d.getElementById('zc-mod-detail'),auto=true,cur=0;
+function pick(k){cur=k;mods.forEach(function(m,j){m.setAttribute('aria-selected',j===k?'true':'false')});det.classList.add('swap');setTimeout(function(){det.textContent=mods[k].getAttribute('data-d');det.classList.remove('swap')},180)}
+mods.forEach(function(m,k){m.addEventListener('click',function(){auto=false;pick(k)})});
+if(mods.length&&!rm)setInterval(function(){if(auto&&!d.hidden)pick((cur+1)%mods.length)},3500);
+var nav=d.querySelector('nav'),top=d.querySelector('.zc-top'),links=[].slice.call(d.querySelectorAll('.zc-navlinks .zc-link'));
+function onScroll(){var y=window.scrollY;nav.classList.toggle('zc-scrolled',y>40);top.classList.toggle('show',y>700);var s='';['about','products','contact'].forEach(function(id){var el=d.getElementById(id);if(el&&el.getBoundingClientRect().top<160)s=id});links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+s)})}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+top.addEventListener('click',function(){window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+d.querySelectorAll('.zc-copy').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-copy');var p=navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject();p.then(function(){b.textContent='Copied'},function(){b.textContent='Copy failed'}).then(function(){setTimeout(function(){b.textContent='Copy'},1800)})})});
+if(fine&&!rm){var hero=d.getElementById('top'),vis=d.querySelector('.zc-vis'),spot=d.querySelector('.zc-spot');
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;spot.style.setProperty('--mx',(x*100)+'%');spot.style.setProperty('--my',(y*100)+'%');vis.style.transform='perspective(900px) rotateY('+((x-.5)*16)+'deg) rotateX('+((.5-y)*16)+'deg)'});
+hero.addEventListener('pointerleave',function(){vis.style.transform=''});
+d.querySelectorAll('.zc-card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*5)+'deg');c.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*5)+'deg')});c.addEventListener('pointerleave',function(){c.style.removeProperty('--rx');c.style.removeProperty('--ry')})})}
+})();
+</script>
 </body>
 </html>
