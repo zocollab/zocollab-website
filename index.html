@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- Google tag (ZoCollab website, GA4) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var zcCk=null;try{zcCk=localStorage.getItem('zc-consent')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:zcCk==='granted'?'granted':'denied'});gtag('js',new Date());gtag('set',{page_location:location.href,page_referrer:document.referrer});</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXFSHZN5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set',{page_location:location.href,page_referrer:document.referrer});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZoCollab · Software for India's schools, colleges and what's next</title>
 <meta name="description" content="ZoCollab Private Limited is a technology company from Tirupati, India. We design, build and run our own products. Our first, ZoCampus, runs schools and colleges.">
@@ -51,6 +51,8 @@ html.js .zc-up,html.js .zc-bar{animation-play-state:paused}html.js .zc-up.in,htm
 .zc-mod{cursor:pointer;font-family:inherit;color:inherit;transition:background .25s,border-color .25s,color .25s,transform .25s}.zc-mod:hover{transform:translateY(-2px)}.zc-mod[aria-selected="true"]{background:#FFFFFF!important;color:#1A1366!important;border-color:#FFFFFF!important}
 .zc-detail{transition:opacity .25s}.zc-detail.swap{opacity:0}
 nav.zc-scrolled>div{box-shadow:0 18px 50px -14px rgba(8,5,40,.85)!important}.zc-link.active{color:#fff;background:rgba(255,255,255,.14)}
+.zc-ck{position:fixed;left:20px;bottom:20px;z-index:50;max-width:420px;box-sizing:border-box;background:rgba(18,12,61,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 20px;box-shadow:0 24px 60px -18px rgba(0,0,0,.6);font:400 14px/1.55 Inter,system-ui,sans-serif;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s}.zc-ck.show{opacity:1;transform:none}.zc-ck[hidden]{display:none}.zc-ck p{margin:0 0 14px}.zc-ck strong{display:block;color:#fff;font:600 16px "Space Grotesk",Inter,sans-serif;margin-bottom:4px}.zc-ck-row{display:flex;gap:10px}.zc-ck button{flex:1;min-height:44px;border-radius:14px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.zc-ck-no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}.zc-ck-yes{background:#F5A524;color:#120C3D;border:0}.zc-ck-open{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:640px){.zc-ck{left:12px;right:12px;bottom:12px;max-width:none}body.zc-ck-on .zc-top{opacity:0;pointer-events:none}}
 .zc-top{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:#F5A524;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}.zc-top.show{opacity:1;transform:none;pointer-events:auto}
 .zc-copy{flex:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#FFFFFF;border-radius:18px;padding:0 18px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px;transition:background .25s}.zc-copy:hover{background:rgba(255,255,255,.2)}
 @media (max-width:640px){.zc-copy{display:none}}
@@ -271,7 +273,7 @@ We build software<br>for India's<br>
 <footer style="background: #0B0838; color: rgba(255,255,255,.7); overflow: hidden">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 14px">
 <span>© 2026 ZoCollab Private Limited</span>
-<span>Makers of ZoCampus</span>
+<span>Makers of ZoCampus · <button type="button" class="zc-ck-open">Cookie settings</button></span>
 </div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 0; box-sizing: border-box">
 <div class="zc-wm" role="img" aria-label="ZoCollab" style="width: 100%; aspect-ratio: 5096 / 1000; opacity: .12; transform: translateY(18%)"></div>
@@ -279,7 +281,11 @@ We build software<br>for India's<br>
 </footer>
 
 </div>
+<div class="zc-ck" role="region" aria-label="Cookie choice" hidden><p><strong>Cookies</strong>We use Google Analytics cookies to see how people find and use this site. They stay off unless you accept.</p><div class="zc-ck-row"><button type="button" class="zc-ck-no">Decline</button><button type="button" class="zc-ck-yes">Accept</button></div></div>
 <button class="zc-top" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="#120C3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<script>
+(function(){var d=document,b=d.querySelector('.zc-ck');if(!b)return;function show(){b.hidden=false;d.body.classList.add('zc-ck-on');requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('show')})})}function pick(v){try{localStorage.setItem('zc-consent',v)}catch(e){}if(window.gtag)gtag('consent','update',{analytics_storage:v});b.classList.remove('show');d.body.classList.remove('zc-ck-on');setTimeout(function(){b.hidden=true},350)}b.querySelector('.zc-ck-yes').addEventListener('click',function(){pick('granted')});b.querySelector('.zc-ck-no').addEventListener('click',function(){pick('denied')});d.querySelectorAll('.zc-ck-open').forEach(function(o){o.addEventListener('click',show)});var s=null;try{s=localStorage.getItem('zc-consent')}catch(e){}if(!s)setTimeout(show,1200)})();
+</script>
 <script>
 (function(){
 var d=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
