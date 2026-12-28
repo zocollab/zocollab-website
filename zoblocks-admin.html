@@ -51,6 +51,13 @@
   .sheet { position:absolute; left:50%; top:92px; width:211px; height:227px; transform:translateX(-50%); border-radius:16px; background:#17254f; }
   /* poster: 6 x 3 game units -> 162 x 81 px */
   #slotPoster { width:162px; height:81px; top:128px; }
+  /* full screen: 8.44 x 15 game units -> 228 x 405 px, with CLOSE under it */
+  #slotFull { width:228px; height:405px; top:22px; }
+  /* game over banner: same shape as the home banner, 5.3 units below the middle */
+  #slotOver { width:205px; height:51px; top:355px; }
+  .overcard { position:absolute; left:50%; top:121px; width:194px; height:162px; transform:translateX(-50%); border-radius:16px; background:#17254f; }
+  .slotbox { border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:16px; }
+  .slotbox h3 { margin:0 0 4px; font-size:.95rem; }
   .btn { position:absolute; left:50%; transform:translateX(-50%); width:167px; height:31px; border-radius:10px; font-size:.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
   .imgbox { border:1px dashed var(--line); border-radius:12px; padding:14px; margin-top:8px; }
   .imgbox .name { font-weight:600; } .imgbox .size { color:var(--sub); font-size:.85rem; }
@@ -85,7 +92,7 @@
     <div class="grid" id="bannerView">
       <div class="card">
         <h2>Preview</h2>
-        <p class="hint">The dashed boxes are the two places your designs appear in the game.</p>
+        <p class="hint">The dashed boxes are the four places your designs can appear in the game. Each has its own switch, so you can prepare a design and turn it on later.</p>
         <div class="phones">
           <div class="phonewrap">
             <div class="phone">
@@ -112,6 +119,25 @@
             </div>
             <div class="cap">Card that opens when a player taps the banner</div>
           </div>
+          <div class="phonewrap">
+            <div class="phone">
+              <div class="dim"></div>
+              <div class="slot" id="slotFull">FULL SCREEN<br>1080 × 1920</div>
+              <div class="btn" style="top:436px;width:113px;height:27px;background:#0e152a">CLOSE</div>
+            </div>
+            <div class="cap">Full screen, once each time the game opens</div>
+          </div>
+          <div class="phonewrap">
+            <div class="phone">
+              <div class="dim"></div>
+              <div class="overcard"></div>
+              <div class="t" style="top:136px;font-size:.6rem;color:#b9c6ee">NO MORE MOVES</div>
+              <div class="t" style="top:156px;font-size:1.7rem">2140</div>
+              <div class="btn" style="top:228px;width:124px;height:33px;background:#3a78ff">PLAY AGAIN</div>
+              <div class="slot" id="slotOver">GAME OVER BANNER<br>1200 × 300</div>
+            </div>
+            <div class="cap">Game over screen</div>
+          </div>
         </div>
       </div>
 
@@ -119,7 +145,29 @@
         <h2>What the game shows</h2>
         <p class="hint">Change anything here, check the preview, then press Save. Players see it the next time they open the game.</p>
 
-        <div class="switch"><input type="checkbox" id="on"><span>Show the banner in the game</span></div>
+        <div class="slotbox" style="margin-top:0">
+          <h3>Full-screen banner</h3>
+          <div class="switch"><input type="checkbox" id="fullOn"><span>Show it when the game opens</span></div>
+          <div class="imgbox">
+            <div class="size">1080 × 1920 pixels (9 wide to 16 tall, a phone screen). JPG or PNG. Other sizes are cropped from the centre. Players close it with the CLOSE button.</div>
+            <div class="row" style="margin-top:10px"><input type="file" id="fileFull" accept="image/png,image/jpeg"><button class="ghost small" id="clearFull">Remove</button></div>
+          </div>
+          <label for="fullLink">Link to open when a player taps it (optional, must start with https://). Empty: it opens the contest card when the contest is on.</label>
+          <input type="text" id="fullLink" maxlength="200" placeholder="https://">
+        </div>
+
+        <div class="slotbox">
+          <h3>Game over banner</h3>
+          <div class="switch"><input type="checkbox" id="overOn"><span>Show it under the game over card</span></div>
+          <div class="imgbox">
+            <div class="size">1200 × 300 pixels (4 wide to 1 tall). JPG or PNG. Tapping it opens the contest card when the contest is on.</div>
+            <div class="row" style="margin-top:10px"><input type="file" id="fileOver" accept="image/png,image/jpeg"><button class="ghost small" id="clearOver">Remove</button></div>
+          </div>
+        </div>
+
+        <div class="slotbox">
+        <h3>Contest: home banner and poster</h3>
+        <div class="switch"><input type="checkbox" id="on"><span>Show the contest banner on the opening page</span></div>
 
         <div class="imgbox">
           <div class="name">Home banner</div>
@@ -141,6 +189,7 @@
         <input type="text" id="ends" maxlength="30" placeholder="31 January 2027">
         <label for="rules">Rules page link (must start with https://)</label>
         <input type="text" id="rules" maxlength="200" placeholder="https://zocollab.com/zoblocks-contest">
+        </div>
         <div class="status" id="msg"></div>
       </div>
     </div>
@@ -178,6 +227,8 @@ const app = initializeApp({
 const auth = getAuth(app), db = getFirestore(app), ref = doc(db, "public", "banner");
 const $ = id => document.getElementById(id);
 let homeImage = "", posterImage = "";   // base64 JPEG, without the data: prefix
+let fullImage = "", overImage = "", fullDirty = false, overDirty = false;   // the two extra banners live in their own records
+const fullRef = doc(db, "public", "full"), overRef = doc(db, "public", "over");
 
 function show(msg, cls) { const m = $("msg"); m.textContent = msg; m.className = "status " + (cls || ""); }
 
@@ -195,6 +246,13 @@ function paint() {
   else { sp.classList.remove("filled"); sp.innerHTML = "POSTER<br>1200 × 600"; $("pvText").textContent = ""; }
   $("pvEnds").textContent = $("ends").value.trim() ? "ENDS " + $("ends").value.trim().toUpperCase() : "";
   [sh, pill].forEach(e => e.classList.toggle("off", !on));
+  const extra = [["slotFull", fullImage, "FULL SCREEN<br>1080 × 1920", "fullOn", "Full-screen banner preview"], ["slotOver", overImage, "GAME OVER BANNER<br>1200 × 300", "overOn", "Game over banner preview"]];
+  extra.forEach(([id, image, label, sw, alt]) => {
+    const el = $(id);
+    if (image) { el.innerHTML = '<img alt="' + alt + '" src="data:image/jpeg;base64,' + image + '">'; el.classList.add("filled"); }
+    else { el.classList.remove("filled"); el.innerHTML = label; }
+    el.classList.toggle("off", !$(sw).checked);
+  });
 }
 
 // Crops the chosen picture from its centre to the slot's shape and saves it as a JPEG small enough for the game.
@@ -227,17 +285,36 @@ $("filePoster").addEventListener("change", async e => {
   try { posterImage = await fit(f, 1200, 600, 420000); show("Poster ready. Press Save to publish it.", ""); } catch (err) { show(err.message, "warn"); }
   paint();
 });
+$("fileFull").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { fullImage = await fit(f, 1080, 1920, 880000); fullDirty = true; show("Full-screen banner ready. Press Save to publish it.", ""); } catch (err) { show(err.message, "warn"); }
+  paint();
+});
+$("fileOver").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { overImage = await fit(f, 1200, 300, 240000); overDirty = true; show("Game over banner ready. Press Save to publish it.", ""); } catch (err) { show(err.message, "warn"); }
+  paint();
+});
+$("clearFull").addEventListener("click", () => { fullImage = ""; fullDirty = true; $("fileFull").value = ""; paint(); });
+$("clearOver").addEventListener("click", () => { overImage = ""; overDirty = true; $("fileOver").value = ""; paint(); });
 $("clearHome").addEventListener("click", () => { homeImage = ""; $("fileHome").value = ""; paint(); });
 $("clearPoster").addEventListener("click", () => { posterImage = ""; $("filePoster").value = ""; paint(); });
-["on", "title", "prize", "ends", "rules"].forEach(id => $(id).addEventListener("input", paint));
+["on", "title", "prize", "ends", "rules", "fullOn", "overOn", "fullLink"].forEach(id => $(id).addEventListener("input", paint));
 
 $("save").addEventListener("click", async () => {
   const rules = $("rules").value.trim();
   if (rules && !rules.startsWith("https://")) { show("The rules link must start with https://", "warn"); return; }
   if ($("on").checked && !homeImage && !$("title").value.trim()) { show("Add a home banner picture or a banner line before switching the banner on.", "warn"); return; }
+  const fullLink = $("fullLink").value.trim();
+  if (fullLink && !fullLink.startsWith("https://")) { show("The full-screen banner link must start with https://", "warn"); return; }
+  if ($("fullOn").checked && !fullImage) { show("Add a full-screen picture before switching that banner on.", "warn"); return; }
+  if ($("overOn").checked && !overImage) { show("Add a game over picture before switching that banner on.", "warn"); return; }
   $("save").disabled = true; show("Saving…", "");
   try {
+    if (fullDirty) { await setDoc(fullRef, { image: fullImage }); fullDirty = false; }
+    if (overDirty) { await setDoc(overRef, { image: overImage }); overDirty = false; }
     await setDoc(ref, {
+      fullOn: $("fullOn").checked, overOn: $("overOn").checked, fullLink,
       on: $("on").checked, title: $("title").value.trim(), prize: $("prize").value.trim(), ends: $("ends").value.trim(),
       rules, homeImage, posterImage, version: String(Date.now())
     });
@@ -319,8 +396,11 @@ onAuthStateChanged(auth, async user => {
       const d = snap.data();
       $("on").checked = !!d.on; $("title").value = d.title || ""; $("prize").value = d.prize || ""; $("ends").value = d.ends || ""; $("rules").value = d.rules || "";
       homeImage = d.homeImage || ""; posterImage = d.posterImage || "";
+      $("fullOn").checked = !!d.fullOn; $("overOn").checked = !!d.overOn; $("fullLink").value = d.fullLink || "";
       if (d.version) $("saved").textContent = "Last saved " + new Date(Number(d.version)).toLocaleString();
     }
+    const [fs, os] = await Promise.all([getDoc(fullRef), getDoc(overRef)]);
+    fullImage = fs.exists() ? fs.data().image || "" : ""; overImage = os.exists() ? os.data().image || "" : "";
   } catch (err) { show("Could not load the current settings: " + err.message, "warn"); }
   paint();
 });
