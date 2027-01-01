@@ -71,6 +71,11 @@
   select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; }
   input[type=search] { padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; font-size:.9rem; }
   td.ok { color:var(--ok); } td.no { color:var(--sub); }
+  .meter { height:8px; border-radius:4px; background:#26304f; overflow:hidden; } .meter i { display:block; height:100%; background:var(--ok); width:0; }
+  .askcard { background:linear-gradient(#1d1a45,#15153a); border:1px solid rgba(255,255,255,.28); border-radius:26px; padding:20px; max-width:320px; text-align:center; }
+  .askt { font-weight:700; font-size:1.15rem; margin-top:6px; overflow-wrap:anywhere; } .askm { color:#c3c8e2; font-size:.84rem; margin:6px 0 16px; overflow-wrap:anywhere; }
+  .askb { background:#fff; color:#14122e; border-radius:99px; padding:10px; font-weight:600; font-size:.92rem; } .askb.no { background:rgba(255,255,255,.14); color:#fff; margin-top:10px; border:1px solid rgba(255,255,255,.2); }
+  input[type=number]#kEvery { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; }
   .half { flex:1 1 200px; } .third { flex:1 1 170px; }
   .sect { margin-top:28px; }
   .tabs.sub button { padding:7px 14px; font-size:.9rem; }
@@ -200,7 +205,7 @@
     </div>
 
     <div id="notifyView" hidden>
-      <div class="tabs sub"><button id="subSend" class="on">Send now</button><button id="subAuto">Automatic messages</button></div>
+      <div class="tabs sub"><button id="subSend" class="on">Send now</button><button id="subAuto">Automatic messages</button><button id="subAsk">Not allowed yet</button></div>
 
       <div class="grid" id="sendView">
         <div class="card">
@@ -237,6 +242,28 @@
           <h2 style="margin-top:24px">Sent before</h2>
           <div class="tablewrap"><table><thead><tr><th>When</th><th>To</th><th>Message</th></tr></thead><tbody id="nRows"></tbody></table></div>
           <div class="hint" id="nCount" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div class="grid" id="askView" hidden>
+        <div class="card">
+          <h2>Who has not allowed notifications</h2>
+          <p class="hint" id="kSum"></p>
+          <div class="meter" aria-hidden="true"><i id="kBar"></i></div>
+          <div class="tablewrap"><table><thead><tr><th>Rank</th><th>Name</th><th>Best score</th><th>Last played</th></tr></thead><tbody id="kRows"></tbody></table></div>
+          <p class="hint" style="margin:12px 0 0">Only players on the leaderboard can be listed. The reminder on the right also reaches everybody else.</p>
+        </div>
+        <div class="card">
+          <h2>Remind them inside the game</h2>
+          <p class="hint">A phone that has not allowed notifications cannot receive one, so the game asks with this card. Players who have allowed never see it, and neither do players who switched notifications off in the game’s Settings.</p>
+          <div class="askcard"><div class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#ffcf5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></div><div class="askt" id="kpT"></div><div class="askm" id="kpM"></div><div class="askb">Allow notifications</div><div class="askb no">Not now</div></div>
+          <div class="switch" style="margin-top:18px"><input type="checkbox" id="kOn"><label for="kOn" style="margin:0;color:var(--text);font-size:1rem">Ask again while they play</label></div>
+          <label for="kEvery">After every how many games</label><input type="number" id="kEvery" min="1" max="100">
+          <label for="kTitle">Title (up to 28 letters)</label><input type="text" id="kTitle" maxlength="28">
+          <label for="kText">Message (up to 110 letters)</label><textarea id="kText" maxlength="110"></textarea>
+          <div class="row" style="margin-top:16px"><button id="kSave">Save</button><button class="ghost" id="kNow">Ask all of them again now</button></div>
+          <p class="hint" style="margin:10px 0 0">“Ask all of them again now” saves this card and shows it once, the next time each of them opens the game.</p>
+          <div class="status" id="kmsg"></div>
         </div>
       </div>
 
@@ -622,9 +649,51 @@ $("aSave").addEventListener("click", async () => {
   } catch (err) { ashow("Could not save: " + err.message, "warn"); }
   $("aSave").disabled = false;
 });
-function showSub(auto) { $("subSend").classList.toggle("on", !auto); $("subAuto").classList.toggle("on", auto); $("sendView").hidden = auto; $("autoView").hidden = !auto; if (auto) loadAuto(); }
-$("subSend").addEventListener("click", () => showSub(false));
-$("subAuto").addEventListener("click", () => showSub(true));
+// ---- Not allowed yet: the game itself asks, with a card the owner writes here (public/ask).
+const ASK = { on: true, every: 5, title: "Don't miss out", text: "Get a message when a new contest starts or your blocks are waiting.", now: "" };
+let askNow = "";
+function kshow(msg, cls) { const m = $("kmsg"); m.textContent = msg; m.className = "status " + (cls || ""); }
+function kPreview() { $("kpT").textContent = $("kTitle").value.trim() || "Title"; $("kpM").textContent = $("kText").value.trim() || "Your message"; }
+["kTitle", "kText"].forEach(id => $(id).addEventListener("input", kPreview));
+function setAsk(v) { $("kOn").checked = !!v.on; $("kEvery").value = v.every; $("kTitle").value = v.title; $("kText").value = v.text; askNow = v.now || ""; kPreview(); }
+setAsk(ASK);
+
+async function loadAsk() {
+  kshow("", ""); $("kSum").textContent = "Loading…";
+  try {
+    const [k] = await Promise.all([getDoc(doc(db, "public", "ask")), fetchRanks()]);
+    if (k.exists()) setAsk(Object.assign({}, ASK, JSON.parse(k.data().data)));
+    if (askNow) kshow("Last asked again on " + new Date(Number(askNow)).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + ".", "");
+    const no = ranks.filter(r => !r.token), yes = ranks.length - no.length, body = $("kRows"); body.textContent = "";
+    no.slice(0, 200).forEach(r => { const tr = document.createElement("tr"); cell(tr, "#" + r.rank, "num"); cell(tr, r.name); cell(tr, num(r.best), "num"); cell(tr, ago(r)); body.appendChild(tr); });
+    $("kSum").textContent = ranks.length ? yes + " of " + ranks.length + " players on the leaderboard have allowed. " + no.length + (no.length === 1 ? " has" : " have") + " not, or still " + (no.length === 1 ? "has" : "have") + " a version older than 2.2." : "No players yet.";
+    $("kBar").style.width = ranks.length ? Math.round(100 * yes / ranks.length) + "%" : "0";
+  } catch (err) { $("kSum").textContent = "Could not load: " + err.message; }
+}
+
+async function saveAsk(now) {
+  const every = Math.round(Number($("kEvery").value)), title = $("kTitle").value.trim(), text = $("kText").value.trim();
+  if (!title || !text) { kshow("Write a title and a message first.", "warn"); return; }
+  if (!(every >= 1 && every <= 100)) { kshow("The number of games can be 1 to 100.", "warn"); return; }
+  if (now && !$("kOn").checked) { kshow("Switch on “Ask again while they play” first.", "warn"); return; }
+  $("kSave").disabled = $("kNow").disabled = true; kshow("Saving…", "");
+  try {
+    const stamp = now ? String(Date.now()) : askNow;
+    await setDoc(doc(db, "public", "ask"), { data: JSON.stringify({ on: $("kOn").checked, every, title, text, now: stamp }) }); askNow = stamp;
+    kshow(now ? "Done. Each of them sees the card the next time they open the game." : "Saved. Players get it the next time they open the game.", "ok");
+  } catch (err) { kshow("Could not save: " + err.message, "warn"); }
+  $("kSave").disabled = $("kNow").disabled = false;
+}
+$("kSave").addEventListener("click", () => saveAsk(false));
+$("kNow").addEventListener("click", () => saveAsk(true));
+
+function showSub(which) {
+  [["subSend", "sendView", "send"], ["subAuto", "autoView", "auto"], ["subAsk", "askView", "ask"]].forEach(([t, v, n]) => { $(t).classList.toggle("on", which === n); $(v).hidden = which !== n; });
+  if (which === "auto") loadAuto(); if (which === "ask") loadAsk();
+}
+$("subSend").addEventListener("click", () => showSub("send"));
+$("subAuto").addEventListener("click", () => showSub("auto"));
+$("subAsk").addEventListener("click", () => showSub("ask"));
 ideas();
 
 function showTab(which) {
