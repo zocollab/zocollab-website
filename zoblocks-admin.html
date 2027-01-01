@@ -70,6 +70,24 @@
   th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
   th { color:var(--sub); font-weight:600; font-size:.8rem; }
   td.num { font-variant-numeric:tabular-nums; }
+  .note { display:flex; gap:12px; background:#1d2744; border-radius:18px; padding:14px 16px; max-width:380px; }
+  .noteicon { flex:none; width:34px; height:34px; border-radius:50%; background:#6b3df2; display:grid; grid-template-columns:repeat(4,4px); grid-auto-rows:4px; gap:1px; align-content:center; justify-content:center; }
+  .noteicon i { background:#fff; border-radius:1px; } .noteicon b { background:transparent; }
+  .noteapp { color:var(--sub); font-size:.75rem; } .notetitle { font-weight:700; overflow-wrap:anywhere; } .notetext { font-size:.92rem; overflow-wrap:anywhere; }
+  #notifyView td { white-space:normal; overflow-wrap:anywhere; }
+  #notifyView td input { width:18px; height:18px; }
+  tr.far td { color:var(--sub); }
+  select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; }
+  .half { flex:1 1 200px; } .third { flex:1 1 170px; }
+  .sect { margin-top:28px; }
+  .tabs.sub button { padding:7px 14px; font-size:.9rem; }
+  .autos { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+  @media (max-width: 420px) { .autos { grid-template-columns:1fr; } }
+  .auto { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; }
+  .auto.off { opacity:.62; }
+  .auto .mini { display:flex; gap:10px; } .auto .mini > div { flex:1; }
+  .auto input[type=number] { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; }
+  .auto .foot { margin-top:14px; display:flex; gap:10px; align-items:center; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -88,7 +106,7 @@
   </section>
 
   <section id="panel" hidden>
-    <div class="tabs"><button id="tabBanner" class="on">Banner</button><button id="tabPlayers">Players</button></div>
+    <div class="tabs"><button id="tabBanner" class="on">Banner</button><button id="tabPlayers">Players</button><button id="tabNotify">Notifications</button></div>
     <div class="grid" id="bannerView">
       <div class="card">
         <h2>Preview</h2>
@@ -204,6 +222,68 @@
       </table></div>
       <div class="status" id="pmsg"></div>
     </div>
+
+    <div id="notifyView" hidden>
+      <div class="tabs sub"><button id="subSend" class="on">Send now</button><button id="subAuto">Automatic messages</button></div>
+
+      <div class="grid" id="sendView">
+        <div class="card">
+          <h2>Send a notification</h2>
+          <p class="hint">Reaches players who allowed notifications and have ZoBlocks 2.2 or newer. Keep it to one or two a week: with more, people switch them off or remove the game.</p>
+          <label for="nTo">Who gets it</label>
+          <select id="nTo">
+            <option value="test">Only my test phone</option>
+            <option value="all">All players</option>
+            <option value="rank">Players by rank</option>
+          </select>
+          <div id="rankBox" class="slotbox" hidden>
+            <div class="row">
+              <div class="half"><label for="rTop" style="margin-top:0">Rank</label><select id="rTop"><option value="1-1">Number 1 only</option><option value="1-3">Top 3</option><option value="1-5" selected>Top 5</option><option value="1-10">Top 10</option><option value="1-50">Top 50</option><option value="2-5">Number 2 to 5</option><option value="6-20">Number 6 to 20</option><option value="21-100">Number 21 to 100</option><option value="1-500">Everyone on the leaderboard</option></select></div>
+              <div class="half"><label for="rDays" style="margin-top:0">Has not opened the game for</label><select id="rDays"><option value="0">Any time</option><option value="1">1 day or more</option><option value="3" selected>3 days or more</option><option value="7">7 days or more</option><option value="14">14 days or more</option></select></div>
+            </div>
+            <div class="tablewrap"><table><thead><tr><th></th><th>Rank</th><th>Name</th><th>Best</th><th>Last opened</th></tr></thead><tbody id="rRows"></tbody></table></div>
+            <div class="hint" id="rCount" style="margin:10px 0 0"></div>
+          </div>
+          <label for="nTitle">Title (up to 40 letters)</label>
+          <input type="text" id="nTitle" maxlength="40" placeholder="Hey buddy, long time!">
+          <label for="nText">Message (up to 120 letters)</label>
+          <textarea id="nText" maxlength="120" placeholder="A new contest starts today. Come and play!"></textarea>
+          <p class="hint" id="nWords" style="margin-top:8px"></p>
+          <label>Ready-made ideas</label>
+          <div class="row" id="ideas"></div>
+          <div class="row" style="margin-top:18px"><button id="nSend">Send</button><button class="ghost" id="nCancel" hidden>Cancel</button></div>
+          <div class="status" id="nmsg"></div>
+        </div>
+        <div class="card">
+          <h2>How it looks</h2>
+          <p class="hint">A sent message cannot be taken back.</p>
+          <div class="note"><span class="noteicon"><i></i><i></i><i></i><i></i><b></b><b></b><i></i><i></i><i></i><i></i><b></b><b></b><i></i><i></i><i></i><i></i></span><div><div class="noteapp">ZoBlocks · now</div><div class="notetitle" id="pTitle"></div><div class="notetext" id="pText"></div></div></div>
+          <h2 style="margin-top:24px">Sent before</h2>
+          <div class="tablewrap"><table><thead><tr><th>When</th><th>To</th><th>Message</th></tr></thead><tbody id="nRows"></tbody></table></div>
+          <div class="hint" id="nCount" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div id="autoView" hidden>
+        <div class="card">
+          <div class="switch"><input type="checkbox" id="aOn"><span>Send automatic messages</span></div>
+          <p class="hint" id="aState" style="margin:10px 0 0"></p>
+          <div class="row" style="margin-top:6px">
+            <div class="third"><label for="aHours">For one player, at most one every</label><select id="aHours"><option value="12">12 hours</option><option value="24">24 hours</option><option value="48">2 days</option><option value="72">3 days</option></select></div>
+            <div class="third"><label for="aFrom">Send only from (India time)</label><select id="aFrom"></select></div>
+            <div class="third"><label for="aTo">until</label><select id="aTo"></select></div>
+          </div>
+        </div>
+        <h2 class="sect">About rank</h2>
+        <p class="hint">For players on the leaderboard. Checked every 10 minutes.</p>
+        <div class="autos" id="aRules"></div>
+        <h2 class="sect">Has not played for a while</h2>
+        <p class="hint">For every player who allowed notifications, also without a name or rank. The phone shows these by itself. A change reaches a player the next time they open the game.</p>
+        <div class="autos" id="aRem"></div>
+        <div class="row" style="margin-top:20px"><button id="aSave">Save automatic messages</button></div>
+        <div class="status" id="amsg"></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -215,7 +295,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, limit, deleteDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const OWNER = "zocollab.us@gmail.com";
 const app = initializeApp({
@@ -368,14 +448,221 @@ $("csv").addEventListener("click", () => {
 });
 $("reload").addEventListener("click", loadPlayers);
 
+// ---- Notifications tab. Sending uses the owner's own Google sign-in, so no secret key is stored anywhere.
+let sendToken = "", tokenUntil = 0, armed = false, ranks = null;
+const SAMPLE = { name: "Ravi", rank: "2", score: "14,200", rival: "Asha", rivalscore: "15,650", gap: "1,451", days: "3" };
+function nshow(msg, cls) { const m = $("nmsg"); m.textContent = msg; m.className = "status " + (cls || ""); }
+function fill(t, v) { return t.replace(/\{(\w+)\}/g, (all, k) => v[k] === undefined ? all : v[k]); }
+function num(n) { return Number(n).toLocaleString("en-US"); }
+function disarm() { armed = false; $("nSend").textContent = "Send"; $("nCancel").hidden = true; }
+function picked() { return (ranks || []).filter(r => r.show && r.pick && r.token); }
+
+function preview() {
+  const to = $("nTo").value, v = to === "rank" ? (picked()[0] ? words(picked()[0]) : SAMPLE) : {};
+  $("rankBox").hidden = to !== "rank";
+  $("nWords").textContent = to === "rank" ? "You can write {name}, {rank}, {score}, {gap} (points to the next place), {rival} (the player just above) and {days}. Each player gets their own." : to === "test" ? "Reaches phones with a test version of the game. Try every message here first." : "";
+  $("pTitle").textContent = fill($("nTitle").value.trim() || "Title", v); $("pText").textContent = fill($("nText").value.trim() || "Your message", v);
+  disarm();
+}
+["nTitle", "nText"].forEach(id => $(id).addEventListener("input", preview));
+$("nTo").addEventListener("change", () => { ideas(); preview(); if ($("nTo").value === "rank") loadRanks(); });
+["rTop", "rDays"].forEach(id => $(id).addEventListener("change", () => { drawRanks(true); preview(); }));
+$("nCancel").addEventListener("click", () => { disarm(); nshow("Not sent.", ""); });
+
+function ideas() {
+  const list = $("nTo").value === "rank"
+    ? [["You are number {rank}, {name}!", "Why don't you play? Others are getting close to your {score}."], ["{name}, the crown is yours", "{days} days without a game. Someone will take your place."], ["Only {gap} points, {name}", "That is all you need to pass {rival}."]]
+    : [["Hey buddy, long time!", "Your blocks are waiting. One quick game?"], ["New contest is on", "Play today and climb the leaderboard."], ["Weekend challenge", "Can you beat your best score before Sunday night?"]];
+  $("ideas").textContent = "";
+  list.forEach(([t, m]) => { const b = document.createElement("button"); b.className = "ghost small"; b.textContent = t; b.addEventListener("click", () => { $("nTitle").value = t; $("nText").value = m; preview(); }); $("ideas").appendChild(b); });
+}
+
+// The leaderboard joined with the phones that allowed notifications. One line per player.
+async function loadRanks() {
+  $("rCount").textContent = "Loading…";
+  try {
+    const [sc, ph] = await Promise.all([getDocs(query(collection(db, "scores"), orderBy("best", "desc"), limit(500))), getDocs(query(collection(db, "phones"), orderBy("seen", "desc"), limit(1000)))]);
+    const phones = {}; ph.docs.forEach(d => { phones[d.id] = d.data(); });
+    const by = {}; ranks = [];
+    sc.docs.forEach(d => {
+      const v = d.data(), key = v.pg || d.id, p = phones[d.id];
+      let r = by[key]; if (!r) { r = by[key] = { name: v.name, best: v.best, pick: false }; ranks.push(r); }
+      if (p && (!r.seen || p.seen.toMillis() > r.seen)) { r.token = p.token; r.seen = p.seen.toMillis(); r.phone = d.id; }
+    });
+    ranks.forEach((r, i) => { r.rank = i + 1; r.up = ranks[i - 1]; });
+    drawRanks(true); preview();
+  } catch (err) { $("rCount").textContent = "Could not load the leaderboard: " + err.message; }
+}
+function away(r) { return r.seen ? Math.floor((Date.now() - r.seen) / 86400000) : null; }
+function words(r) { const u = r.up || ranks[1] || r; return { name: r.name, rank: r.rank, score: num(r.best), rival: u.name, rivalscore: num(u.best), gap: num(Math.max(1, u.best - r.best + 1)), days: Math.max(1, away(r) || 0) }; }
+function drawRanks(reset) {
+  if (!ranks) return;
+  const [from, to] = $("rTop").value.split("-").map(Number), days = Number($("rDays").value), body = $("rRows"); body.textContent = "";
+  let without = 0;
+  ranks.forEach(r => {
+    const inRank = r.rank >= from && r.rank <= to;
+    if (inRank && !r.token) without++;
+    r.show = inRank && !!r.token && away(r) >= days; if (reset) r.pick = r.show;
+    if (!r.show) return;
+    const tr = document.createElement("tr"), c = document.createElement("input"); c.type = "checkbox"; c.checked = r.pick; c.setAttribute("aria-label", "Send to " + r.name);
+    c.addEventListener("change", () => { r.pick = c.checked; countRanks(without); preview(); });
+    cell(tr, "").appendChild(c); cell(tr, "#" + r.rank, "num"); cell(tr, r.name); cell(tr, num(r.best), "num"); const a = away(r); cell(tr, a === 0 ? "Today" : a === 1 ? "1 day ago" : a + " days ago");
+    body.appendChild(tr);
+  });
+  countRanks(without);
+}
+function countRanks(without) { const n = picked().length; $("rCount").textContent = (n === 0 ? "Nobody is picked." : n === 1 ? "1 player will get it." : n + " players will get it.") + (without ? " " + without + " more in this rank cannot be reached: no notifications allowed, or an older version." : ""); }
+
+async function getSendToken() {
+  if (sendToken && Date.now() < tokenUntil) return sendToken;
+  const p = new GoogleAuthProvider();
+  p.addScope("https://www.googleapis.com/auth/firebase.messaging");
+  p.setCustomParameters({ login_hint: OWNER });
+  const res = await signInWithPopup(auth, p);
+  if (res.user.email !== OWNER) throw new Error("Use " + OWNER + " to send.");
+  sendToken = GoogleAuthProvider.credentialFromResult(res).accessToken; tokenUntil = Date.now() + 50 * 60000;
+  return sendToken;
+}
+
+async function push(where, title, body) {
+  const token = await getSendToken();
+  const r = await fetch("https://fcm.googleapis.com/v1/projects/zoblocks/messages:send", {
+    method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: Object.assign({ notification: { title, body }, android: { ttl: "86400s", notification: { channel_id: "zoblocks", icon: "ic_stat_zoblocks", color: "#6b3df2" } } }, where) })
+  });
+  if (r.ok) return true;
+  const out = await r.json().catch(() => ({}));
+  if (r.status === 404 && where.token) return false;   // the game was removed from that phone
+  if (r.status === 401) sendToken = "";
+  throw new Error(out.error ? out.error.message : "Google answered " + r.status);
+}
+
+$("nSend").addEventListener("click", async () => {
+  const title = $("nTitle").value.trim(), body = $("nText").value.trim(), to = $("nTo").value, list = to === "rank" ? picked() : [];
+  if (!title || !body) { nshow("Write a title and a message first.", "warn"); return; }
+  if (to === "rank" && !list.length) { nshow("Pick at least one player.", "warn"); return; }
+  const left = (title + body).match(/\{\w+\}/g);
+  if (to !== "rank" && left) { nshow(left[0] + " only works with “Players by rank”.", "warn"); return; }
+  if (to !== "test" && !armed) { armed = true; $("nSend").textContent = to === "all" ? "Yes, send to all players" : "Yes, send to " + list.length + (list.length === 1 ? " player" : " players"); $("nCancel").hidden = false; nshow("This cannot be taken back.", "warn"); return; }
+  disarm(); $("nSend").disabled = true; nshow("Sending…", "");
+  let done = 0, gone = 0;
+  try {
+    if (to !== "rank") { await push({ topic: to }, title, body); done = 1; }
+    else for (const r of list) {
+      const v = words(r);
+      if (await push({ token: r.token }, fill(title, v), fill(body, v))) done++; else { gone++; await deleteDoc(doc(db, "phones", r.phone)).catch(() => {}); r.token = ""; }
+      nshow("Sending… " + (done + gone) + " of " + list.length, "");
+    }
+    nshow(to === "all" ? "Sent to all players." : to === "test" ? "Sent to your test phone." : "Sent to " + done + (done === 1 ? " player." : " players.") + (gone ? " " + gone + " no longer have the game." : ""), "ok");
+  } catch (err) { nshow((done ? "Sent to " + done + ", then it stopped: " : "Not sent: ") + err.message, "warn"); }
+  if (done) { try { await addDoc(collection(db, "sent"), { title, body, to, count: done, at: serverTimestamp() }); } catch (err) { nshow("Sent, but it could not be added to the list: " + err.message, "warn"); } loadSent(); }
+  if (to === "rank") drawRanks(false);
+  $("nSend").disabled = false;
+});
+
+async function loadSent() {
+  try {
+    const snap = await getDocs(query(collection(db, "sent"), orderBy("at", "desc"), limit(30)));
+    const body = $("nRows"); body.textContent = "";
+    snap.docs.forEach(d => {
+      const v = d.data(), tr = document.createElement("tr"), rule = (v.to || "").startsWith("auto:") ? RULES.find(r => r.key === v.to.slice(5)) : null, n = v.count || 0;
+      cell(tr, v.at && v.at.toDate ? v.at.toDate().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "");
+      cell(tr, rule ? "Automatic: " + rule.label + " (" + n + ")" : v.to === "all" ? "All players" : v.to === "rank" ? n + (n === 1 ? " player by rank" : " players by rank") : "Test phone");
+      const c = cell(tr, ""), b = document.createElement("strong"); b.textContent = v.title || ""; c.appendChild(b); c.appendChild(document.createElement("br")); c.appendChild(document.createTextNode(v.body || ""));
+      body.appendChild(tr);
+    });
+    $("nCount").textContent = snap.empty ? "Nothing sent yet." : "";
+  } catch (err) { $("nCount").textContent = "Could not load the list: " + err.message; }
+}
+
+// ---- Automatic messages. The helper in the owner's Google account reads auto/settings; the phones read public/reminders.
+const RULES = [
+  { key: "passed", label: "Someone passed you", when: "Another player gets a better score and goes ahead.", on: true, top: 50, title: "{rival} just passed you!", text: "You are now number {rank}. {gap} points to win your place back." },
+  { key: "lostTop", label: "You lost number 1", when: "The number 1 player is beaten. Goes out instead of “Someone passed you”.", on: true, title: "You lost number 1, {name}!", text: "{rival} has {rivalscore}. Take the crown back." },
+  { key: "away1", label: "Number 1 is not playing", when: "The number 1 player has not opened the game for some days.", on: true, days: 3, title: "You are number 1, {name}!", text: "Why no game for {days} days? Someone will take your place." },
+  { key: "away", label: "Top player is not playing", when: "A top player has not opened the game for some days.", on: true, days: 3, top: 5, title: "{name}, you are number {rank}!", text: "Why don't you play? Others are getting close to your {score}." },
+  { key: "close", label: "So close to the next place", when: "A player needs only a few points to pass the next one, and has been away.", on: true, days: 2, gap: 1000, title: "So close, {name}!", text: "Only {gap} points to pass {rival}." },
+  { key: "week", label: "Sunday result", when: "Every Sunday at 6 in the evening.", on: false, top: 50, title: "Your week in ZoBlocks", text: "You are number {rank} with {score}. Can you go higher?" }
+];
+const REMS = [
+  { label: "First reminder", days: 3, on: true, title: "Hey buddy, long time!", text: "Your blocks are waiting. One quick game?" },
+  { label: "Second reminder", days: 7, on: true, title: "Can you beat {score}?", text: "That is your best score. Come and break it." },
+  { label: "Last reminder", days: 21, on: true, title: "We miss you, buddy", text: "Come back for one game and see how far you get." }
+];
+function ashow(msg, cls) { const m = $("amsg"); m.textContent = msg; m.className = "status " + (cls || ""); }
+for (let h = 6; h <= 23; h++) ["aFrom", "aTo"].forEach(id => { const o = document.createElement("option"); o.value = h; o.textContent = (h % 12 || 12) + (h < 12 ? " am" : " pm"); $(id).appendChild(o); });
+
+function autoCard(box, d, names) {
+  const el = document.createElement("div"); el.className = "auto";
+  const add = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; el.appendChild(e); return e; };
+  const sw = add("label", "switch"); sw.style.margin = "0"; sw.style.color = "var(--text)"; const on = document.createElement("input"); on.type = "checkbox"; sw.appendChild(on); sw.appendChild(document.createTextNode(d.label));
+  if (d.when) { const w = add("p", "hint", d.when); w.style.margin = "8px 0 0"; }
+  const nums = {}, mini = document.createElement("div"); mini.className = "mini";
+  [["days", "After how many days", 1, 60], ["top", "For the top", 1, 500], ["gap", "At most this many points away", 50, 100000]].forEach(([k, text, lo, hi]) => {
+    if (d[k] === undefined) return;
+    const w = document.createElement("div"), l = document.createElement("label"), i = document.createElement("input"); l.textContent = text; i.type = "number"; i.min = lo; i.max = hi; i.setAttribute("aria-label", d.label + ": " + text); w.appendChild(l); w.appendChild(i); mini.appendChild(w); nums[k] = i;
+  });
+  if (mini.children.length) el.appendChild(mini);
+  add("label", "", "Title"); const t = add("input"); t.type = "text"; t.maxLength = 60; t.setAttribute("aria-label", d.label + ": title");
+  add("label", "", "Message"); const m = add("textarea"); m.maxLength = 140; m.setAttribute("aria-label", d.label + ": message");
+  const w = add("p", "hint", "Words you can use: " + names); w.style.margin = "8px 0 0";
+  const foot = add("div", "foot"), b = document.createElement("button"), st = document.createElement("span"); b.className = "ghost small"; b.textContent = "Try on my test phone"; st.className = "hint"; st.style.margin = "0"; foot.appendChild(b); foot.appendChild(st);
+  b.addEventListener("click", async () => { b.disabled = true; st.textContent = "Sending…"; try { await push({ topic: "test" }, fill(t.value, SAMPLE), fill(m.value, SAMPLE)); st.textContent = "Sent, with made-up names."; } catch (err) { st.textContent = err.message; } b.disabled = false; });
+  const dim = () => el.classList.toggle("off", !on.checked); on.addEventListener("change", dim);
+  $(box).appendChild(el);
+  return {
+    set(v) { on.checked = !!v.on; t.value = v.title; m.value = v.text; Object.keys(nums).forEach(k => { nums[k].value = v[k]; }); dim(); },
+    get() { const v = { on: on.checked, title: t.value.trim(), text: m.value.trim() }; Object.keys(nums).forEach(k => { v[k] = Math.round(Number(nums[k].value)); }); return v; },
+    bad() { const v = this.get(); if (v.on && (!v.title || !v.text)) return d.label + " needs a title and a message."; for (const k of Object.keys(nums)) { const n = Number(nums[k].value); if (!(n >= Number(nums[k].min) && n <= Number(nums[k].max))) return d.label + ": check the number, it can be " + nums[k].min + " to " + nums[k].max + "."; } return ""; }
+  };
+}
+const ruleCards = RULES.map(r => autoCard("aRules", r, "{name}, {rank}, {score}, {rival}, {rivalscore}, {gap}" + (r.days ? ", {days}" : "") + "."));
+const remCards = REMS.map(r => autoCard("aRem", r, "{name}, {score}."));
+function usual() { $("aOn").checked = false; $("aHours").value = "24"; $("aFrom").value = "9"; $("aTo").value = "21"; RULES.forEach((r, i) => ruleCards[i].set(r)); REMS.forEach((r, i) => remCards[i].set(r)); }
+usual();
+
+async function loadAuto() {
+  ashow("", "");
+  try {
+    const [a, r, st] = await Promise.all([getDoc(doc(db, "auto", "settings")), getDoc(doc(db, "public", "reminders")), getDoc(doc(db, "auto", "state"))]);
+    if (a.exists()) { const v = JSON.parse(a.data().data); $("aOn").checked = !!v.on; $("aHours").value = String(v.hours); $("aFrom").value = String(v.from); $("aTo").value = String(v.to); RULES.forEach((d, i) => ruleCards[i].set(Object.assign({}, d, v.rules[d.key]))); }
+    if (r.exists()) { const v = JSON.parse(r.data().data); REMS.forEach((d, i) => remCards[i].set(Object.assign({}, d, v.list[i]))); }
+    const s = st.exists() ? JSON.parse(st.data().data) : null, mins = s ? Math.round((Date.now() - s.ran) / 60000) : 0, el = $("aState");
+    el.className = "hint"; 
+    if (!s) { el.textContent = "The helper has not run yet, so messages about rank do not go out."; el.style.color = "var(--warn)"; }
+    else if (s.error) { el.textContent = "The helper had a problem " + mins + " minutes ago: " + s.error; el.style.color = "var(--warn)"; }
+    else if (mins > 60) { el.textContent = "The helper last ran " + (mins > 2880 ? Math.round(mins / 1440) + " days" : Math.round(mins / 60) + " hours") + " ago. It should run every 10 minutes."; el.style.color = "var(--warn)"; }
+    else { el.textContent = "Working. The helper last checked " + (mins < 1 ? "just now." : mins === 1 ? "1 minute ago." : mins + " minutes ago."); el.style.color = "var(--ok)"; }
+  } catch (err) { ashow("Could not load: " + err.message, "warn"); }
+}
+
+$("aSave").addEventListener("click", async () => {
+  const bad = ruleCards.concat(remCards).map(c => c.bad()).find(x => x); if (bad) { ashow(bad, "warn"); return; }
+  if (Number($("aFrom").value) >= Number($("aTo").value)) { ashow("The start time must be before the end time.", "warn"); return; }
+  const rules = {}; RULES.forEach((d, i) => { rules[d.key] = ruleCards[i].get(); if (d.key === "week") rules[d.key].day = 7; });
+  const set = { on: $("aOn").checked, hours: Number($("aHours").value), from: Number($("aFrom").value), to: Number($("aTo").value), rules };
+  $("aSave").disabled = true; ashow("Saving…", "");
+  try {
+    await setDoc(doc(db, "auto", "settings"), { data: JSON.stringify(set) });
+    await setDoc(doc(db, "public", "reminders"), { data: JSON.stringify({ skipTop: set.on && (rules.away.on || rules.away1.on), list: remCards.map(c => c.get()) }) });
+    ashow("Saved.", "ok");
+  } catch (err) { ashow("Could not save: " + err.message, "warn"); }
+  $("aSave").disabled = false;
+});
+function showSub(auto) { $("subSend").classList.toggle("on", !auto); $("subAuto").classList.toggle("on", auto); $("sendView").hidden = auto; $("autoView").hidden = !auto; if (auto) loadAuto(); }
+$("subSend").addEventListener("click", () => showSub(false));
+$("subAuto").addEventListener("click", () => showSub(true));
+ideas();
+
 function showTab(which) {
-  const p = which === "players";
-  $("tabBanner").classList.toggle("on", !p); $("tabPlayers").classList.toggle("on", p);
-  $("bannerView").hidden = p; $("playersView").hidden = !p; $("bar").hidden = p;
-  if (p) loadPlayers();
+  [["tabBanner", "bannerView", "banner"], ["tabPlayers", "playersView", "players"], ["tabNotify", "notifyView", "notify"]].forEach(([t, v, n]) => { $(t).classList.toggle("on", which === n); $(v).hidden = which !== n; });
+  $("bar").hidden = which !== "banner";
+  if (which === "players") loadPlayers();
+  if (which === "notify") { preview(); loadSent(); }
 }
 $("tabBanner").addEventListener("click", () => showTab("banner"));
 $("tabPlayers").addEventListener("click", () => showTab("players"));
+$("tabNotify").addEventListener("click", () => showTab("notify"));
 
 $("signIn").addEventListener("click", async () => {
   $("gateMsg").textContent = "";
@@ -383,13 +670,15 @@ $("signIn").addEventListener("click", async () => {
 });
 $("signOut").addEventListener("click", () => signOut(auth));
 
+let loaded = false;
 onAuthStateChanged(auth, async user => {
   const owner = user && user.email === OWNER && user.emailVerified;
   $("who").textContent = user ? user.email : "";
   $("signOut").hidden = !user;
-  $("gate").hidden = !!owner; $("panel").hidden = !owner; $("bar").hidden = !owner || !$("playersView").hidden;
+  $("gate").hidden = !!owner; $("panel").hidden = !owner; $("bar").hidden = !owner || $("bannerView").hidden;
   if (user && !owner) { $("gateMsg").textContent = user.email + " is not the owner account. Sign out and use " + OWNER + "."; return; }
-  if (!owner) return;
+  if (!owner || loaded) return;
+  loaded = true;
   try {
     const snap = await getDoc(ref);
     if (snap.exists()) {
