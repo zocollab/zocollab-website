@@ -10,7 +10,7 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
   header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--line); }
-  header h1 { font-size:1.15rem; margin:0; letter-spacing:.04em; }
+  header h1 { font-size:1.15rem; margin:0; display:flex; align-items:center; gap:10px; } header h1 img { border-radius:9px; }
   header .who { color:var(--sub); font-size:.9rem; }
   main { max-width:1180px; margin:0 auto; padding:24px; }
   button { font:inherit; border:0; border-radius:10px; padding:10px 18px; cursor:pointer; background:var(--accent); color:#fff; font-weight:600; }
@@ -34,28 +34,20 @@
   .phones { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
   .phonewrap { text-align:center; }
   .phonewrap .cap { color:var(--sub); font-size:.8rem; margin-top:8px; }
-  /* A phone drawn at 270 x 480, the same 9:16 shape as the game. 1 game unit = 27px wide/10. */
-  .phone { width:270px; height:480px; border-radius:26px; border:3px solid #2a3558; background:radial-gradient(circle at 50% 38%, #1b3a8f 0%, #0d1a44 55%, #070d24 100%); position:relative; overflow:hidden; }
-  .phone .t { position:absolute; left:0; right:0; text-align:center; font-weight:700; letter-spacing:.02em; }
-  .art { position:absolute; left:50%; top:96px; width:84px; height:84px; transform:translateX(-50%); display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
-  .art i { border-radius:5px; background:#3a78ff; box-shadow:0 3px 0 #1d43a8; } .art i.w { background:#e9edf7; box-shadow:0 3px 0 #aeb6cc; } .art i.e { background:transparent; box-shadow:none; }
-  .play { position:absolute; left:50%; top:292px; width:140px; height:38px; transform:translateX(-50%); border-radius:14px; background:#3a78ff; display:flex; align-items:center; justify-content:center; font-weight:700; }
-  .slot { position:absolute; left:50%; transform:translateX(-50%); border:2px dashed #6f86c9; border-radius:8px; color:#b9c6ee; font-size:.68rem; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; background:rgba(58,120,255,.08); }
-  .slot.filled { border:0; background:none; border-radius:0; }
+  /* Real pictures of the game, 1080 x 2160, shown at a quarter of that size. Each slot sits exactly where the game puts it. */
+  .phone { width:270px; height:540px; border-radius:30px; border:3px solid #2a3558; box-sizing:content-box; background-size:cover; position:relative; overflow:hidden; }
+  .phone .t { position:absolute; left:0; right:0; text-align:center; font-weight:600; }
+  .slot { position:absolute; border:2px dashed #9fb0ea; color:#dfe6ff; font-size:.68rem; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; background:rgba(120,140,255,.12); }
+  .slot.filled { border:0; background:none; }
   .slot img { width:100%; height:100%; object-fit:cover; display:block; }
-  .slot.off { opacity:.35; }
-  /* home banner: 7.6 x 1.9 game units of 10 wide -> 205 x 51 px, centred 6.1 units below the middle */
-  #slotHome { width:205px; height:51px; top:379px; }
-  .pill { position:absolute; left:50%; top:391px; width:205px; height:27px; transform:translateX(-50%); border-radius:8px; background:#243f8f; font-size:.62rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
-  .dim { position:absolute; inset:0; background:rgba(7,13,36,.82); }
-  .sheet { position:absolute; left:50%; top:92px; width:211px; height:227px; transform:translateX(-50%); border-radius:16px; background:#17254f; }
-  /* poster: 6 x 3 game units -> 162 x 81 px */
-  #slotPoster { width:162px; height:81px; top:128px; }
-  /* full screen: 8.44 x 15 game units -> 228 x 405 px, with CLOSE under it */
-  #slotFull { width:228px; height:405px; top:22px; }
-  /* game over banner: same shape as the home banner, 5.3 units below the middle */
-  #slotOver { width:205px; height:51px; top:355px; }
-  .overcard { position:absolute; left:50%; top:121px; width:194px; height:162px; transform:translateX(-50%); border-radius:16px; background:#17254f; }
+  .slot.off { opacity:.6; } .slot.filled.off { opacity:.4; }
+  #slotHome { left:30px; top:413px; width:210px; height:52px; border-radius:11px; }
+  .pill { position:absolute; left:16px; top:413px; width:238px; height:52px; border-radius:12px; background:#3a2a86; border:1px solid rgba(255,255,255,.3); font-size:.78rem; font-weight:600; display:flex; align-items:center; justify-content:center; padding:0 10px; text-align:center; }
+  .pill.off { opacity:.35; }
+  #slotPoster { left:22px; top:330px; width:226px; height:113px; border-radius:11px; }
+  #pvText { top:336px; padding:0 26px; font-size:.7rem; white-space:pre-line; color:#cdd3ee; font-weight:500; } #pvEnds { top:452px; font-size:.62rem; color:#ffcf5c; }
+  #slotFull { left:11px; top:36px; width:248px; height:441px; border-radius:15px; }
+  #slotOver { left:30px; top:471px; width:210px; height:52px; border-radius:11px; }
   .slotbox { border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:16px; }
   .slotbox h3 { margin:0 0 4px; font-size:.95rem; }
   .btn { position:absolute; left:50%; transform:translateX(-50%); width:167px; height:31px; border-radius:10px; font-size:.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
@@ -71,13 +63,14 @@
   th { color:var(--sub); font-weight:600; font-size:.8rem; }
   td.num { font-variant-numeric:tabular-nums; }
   .note { display:flex; gap:12px; background:#1d2744; border-radius:18px; padding:14px 16px; max-width:380px; }
-  .noteicon { flex:none; width:34px; height:34px; border-radius:50%; background:#6b3df2; display:grid; grid-template-columns:repeat(4,4px); grid-auto-rows:4px; gap:1px; align-content:center; justify-content:center; }
-  .noteicon i { background:#fff; border-radius:1px; } .noteicon b { background:transparent; }
+  .noteicon { flex:none; border-radius:11px; }
   .noteapp { color:var(--sub); font-size:.75rem; } .notetitle { font-weight:700; overflow-wrap:anywhere; } .notetext { font-size:.92rem; overflow-wrap:anywhere; }
   #notifyView td { white-space:normal; overflow-wrap:anywhere; }
   #notifyView td input { width:18px; height:18px; }
   tr.far td { color:var(--sub); }
   select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; }
+  input[type=search] { padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:#0e152a; color:var(--text); font:inherit; font-size:.9rem; }
+  td.ok { color:var(--ok); } td.no { color:var(--sub); }
   .half { flex:1 1 200px; } .third { flex:1 1 170px; }
   .sect { margin-top:28px; }
   .tabs.sub button { padding:7px 14px; font-size:.9rem; }
@@ -93,7 +86,7 @@
 </head>
 <body>
 <header>
-  <h1>ZOBLOCKS ADMIN</h1>
+  <h1><img src="zoblocks-icon.webp" alt="" width="34" height="34">ZoBlocks admin</h1>
   <div class="row"><span class="who" id="who"></span><button class="ghost small" id="signOut" hidden>Sign out</button></div>
 </header>
 
@@ -110,51 +103,34 @@
     <div class="grid" id="bannerView">
       <div class="card">
         <h2>Preview</h2>
-        <p class="hint">The dashed boxes are the four places your designs can appear in the game. Each has its own switch, so you can prepare a design and turn it on later.</p>
+        <p class="hint">The dashed boxes are the four places your designs can appear in the game. The pictures are the real pages of ZoBlocks 2.2; the game rounds the corners by itself. Each has its own switch, so you can prepare a design and turn it on later.</p>
         <div class="phones">
           <div class="phonewrap">
-            <div class="phone">
-              <div class="art"><i class="e"></i><i></i><i></i><i></i><i></i><i class="e"></i><i></i><i class="w"></i><i></i></div>
-              <div class="t" style="top:208px;font-size:1.5rem">ZOBLOCKS</div>
-              <div class="t" style="top:250px;font-size:.62rem;color:#b9c6ee">BEST 4384</div>
-              <div class="play">PLAY</div>
-              <div class="t" style="top:350px;font-size:.6rem;color:#b9c6ee">SIGN IN TO COMPETE</div>
+            <div class="phone" style="background-image:url(zoblocks-screen-home.webp)">
               <div class="pill" id="pill" hidden></div>
               <div class="slot" id="slotHome">HOME BANNER<br>1200 × 300</div>
             </div>
             <div class="cap">Opening page</div>
           </div>
           <div class="phonewrap">
-            <div class="phone">
-              <div class="dim"></div>
-              <div class="sheet"></div>
-              <div class="t" style="top:102px;font-size:.82rem">CONTEST</div>
+            <div class="phone" style="background-image:url(zoblocks-screen-contest.webp)">
               <div class="slot" id="slotPoster">POSTER<br>1200 × 600</div>
-              <div class="t" id="pvText" style="top:134px;font-size:.62rem;padding:0 44px"></div>
-              <div class="t" id="pvEnds" style="top:218px;font-size:.52rem;color:#8fb0ff"></div>
-              <div class="btn" style="top:236px;background:#0e152a">RULES</div>
-              <div class="btn" style="top:277px;background:#3a78ff">CLOSE</div>
+              <div class="t" id="pvText"></div>
+              <div class="t" id="pvEnds"></div>
             </div>
-            <div class="cap">Card that opens when a player taps the banner</div>
+            <div class="cap">Contest card, opens when a player taps a banner</div>
           </div>
           <div class="phonewrap">
-            <div class="phone">
-              <div class="dim"></div>
+            <div class="phone" style="background-image:url(zoblocks-screen-full.webp)">
               <div class="slot" id="slotFull">FULL SCREEN<br>1080 × 1920</div>
-              <div class="btn" style="top:436px;width:113px;height:27px;background:#0e152a">CLOSE</div>
             </div>
             <div class="cap">Full screen, once each time the game opens</div>
           </div>
           <div class="phonewrap">
-            <div class="phone">
-              <div class="dim"></div>
-              <div class="overcard"></div>
-              <div class="t" style="top:136px;font-size:.6rem;color:#b9c6ee">NO MORE MOVES</div>
-              <div class="t" style="top:156px;font-size:1.7rem">2140</div>
-              <div class="btn" style="top:228px;width:124px;height:33px;background:#3a78ff">PLAY AGAIN</div>
+            <div class="phone" style="background-image:url(zoblocks-screen-over.webp)">
               <div class="slot" id="slotOver">GAME OVER BANNER<br>1200 × 300</div>
             </div>
-            <div class="cap">Game over screen</div>
+            <div class="cap">Game over page</div>
           </div>
         </div>
       </div>
@@ -167,7 +143,7 @@
           <h3>Full-screen banner</h3>
           <div class="switch"><input type="checkbox" id="fullOn"><span>Show it when the game opens</span></div>
           <div class="imgbox">
-            <div class="size">1080 × 1920 pixels (9 wide to 16 tall, a phone screen). JPG or PNG. Other sizes are cropped from the centre. Players close it with the CLOSE button.</div>
+            <div class="size">1080 × 1920 pixels (9 wide to 16 tall, a phone screen). JPG or PNG. Other sizes are cropped from the centre. Players close it with the Close button.</div>
             <div class="row" style="margin-top:10px"><input type="file" id="fileFull" accept="image/png,image/jpeg"><button class="ghost small" id="clearFull">Remove</button></div>
           </div>
           <label for="fullLink">Link to open when a player taps it (optional, must start with https://). Empty: it opens the contest card when the contest is on.</label>
@@ -176,7 +152,7 @@
 
         <div class="slotbox">
           <h3>Game over banner</h3>
-          <div class="switch"><input type="checkbox" id="overOn"><span>Show it under the game over card</span></div>
+          <div class="switch"><input type="checkbox" id="overOn"><span>Show it at the bottom of the game over page</span></div>
           <div class="imgbox">
             <div class="size">1200 × 300 pixels (4 wide to 1 tall). JPG or PNG. Tapping it opens the contest card when the contest is on.</div>
             <div class="row" style="margin-top:10px"><input type="file" id="fileOver" accept="image/png,image/jpeg"><button class="ghost small" id="clearOver">Remove</button></div>
@@ -213,11 +189,11 @@
     </div>
 
     <div class="card" id="playersView" hidden>
-      <h2>Players who left gift details</h2>
-      <p class="hint">Only players who filled the Gift details form in the game appear here. The score is what their phone reported, so always check a winner against the leaderboard in the game. “Play Games name” is the name they show on the leaderboard, when they are signed in. Send news or offers only to players marked “Yes” under News and offers; everyone else gave their contact for gifts only.</p>
-      <div class="row"><button class="small" id="reload">Refresh</button><button class="ghost small" id="csv">Download list (CSV)</button><span class="hint" style="margin:0" id="count"></span></div>
+      <h2>Players</h2>
+      <p class="hint">Everyone on the leaderboard, best score first. Only game names are shown, no phone numbers or email addresses. “Last played” is the last time a finished game or the game’s start reached us.</p>
+      <div class="row"><button class="small" id="reload">Refresh</button><button class="ghost small" id="csv">Download list (CSV)</button><input type="search" id="pfind" placeholder="Find a name" aria-label="Find a name"><span class="hint" style="margin:0" id="count"></span></div>
       <div class="tablewrap"><table>
-        <thead><tr><th>#</th><th>Name</th><th>Email or phone</th><th>Play Games name</th><th>News and offers</th><th>Best score</th><th>Last updated</th><th></th></tr></thead>
+        <thead><tr><th>Rank</th><th>Name</th><th>Best score</th><th>Last played</th><th>Notifications</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
       <div class="status" id="pmsg"></div>
@@ -239,9 +215,9 @@
           <div id="rankBox" class="slotbox" hidden>
             <div class="row">
               <div class="half"><label for="rTop" style="margin-top:0">Rank</label><select id="rTop"><option value="1-1">Number 1 only</option><option value="1-3">Top 3</option><option value="1-5" selected>Top 5</option><option value="1-10">Top 10</option><option value="1-50">Top 50</option><option value="2-5">Number 2 to 5</option><option value="6-20">Number 6 to 20</option><option value="21-100">Number 21 to 100</option><option value="1-500">Everyone on the leaderboard</option></select></div>
-              <div class="half"><label for="rDays" style="margin-top:0">Has not opened the game for</label><select id="rDays"><option value="0">Any time</option><option value="1">1 day or more</option><option value="3" selected>3 days or more</option><option value="7">7 days or more</option><option value="14">14 days or more</option></select></div>
+              <div class="half"><label for="rDays" style="margin-top:0">Has not played for</label><select id="rDays"><option value="0">Any time</option><option value="1">1 day or more</option><option value="3" selected>3 days or more</option><option value="7">7 days or more</option><option value="14">14 days or more</option></select></div>
             </div>
-            <div class="tablewrap"><table><thead><tr><th></th><th>Rank</th><th>Name</th><th>Best</th><th>Last opened</th></tr></thead><tbody id="rRows"></tbody></table></div>
+            <div class="tablewrap"><table><thead><tr><th></th><th>Rank</th><th>Name</th><th>Best</th><th>Last played</th></tr></thead><tbody id="rRows"></tbody></table></div>
             <div class="hint" id="rCount" style="margin:10px 0 0"></div>
           </div>
           <label for="nTitle">Title (up to 40 letters)</label>
@@ -256,8 +232,8 @@
         </div>
         <div class="card">
           <h2>How it looks</h2>
-          <p class="hint">A sent message cannot be taken back.</p>
-          <div class="note"><span class="noteicon"><i></i><i></i><i></i><i></i><b></b><b></b><i></i><i></i><i></i><i></i><b></b><b></b><i></i><i></i><i></i><i></i></span><div><div class="noteapp">ZoBlocks · now</div><div class="notetitle" id="pTitle"></div><div class="notetext" id="pText"></div></div></div>
+          <p class="hint">Phones differ a little: some put the logo on the left, some on the right. A sent message cannot be taken back.</p>
+          <div class="note"><img class="noteicon" src="zoblocks-icon.webp" alt="ZoBlocks logo" width="42" height="42"><div><div class="noteapp">ZoBlocks · now</div><div class="notetitle" id="pTitle"></div><div class="notetext" id="pText"></div></div></div>
           <h2 style="margin-top:24px">Sent before</h2>
           <div class="tablewrap"><table><thead><tr><th>When</th><th>To</th><th>Message</th></tr></thead><tbody id="nRows"></tbody></table></div>
           <div class="hint" id="nCount" style="margin-top:10px"></div>
@@ -319,12 +295,14 @@ function paint() {
   else {
     sh.classList.remove("filled"); sh.innerHTML = "HOME BANNER<br>1200 × 300";
     const t = $("title").value.trim();
-    pill.hidden = !t; pill.textContent = t.toUpperCase(); sh.hidden = !!t;
+    pill.hidden = !t; pill.textContent = t; sh.hidden = !!t;
   }
   if (homeImage) sh.hidden = false;
-  if (posterImage) { sp.innerHTML = '<img alt="Poster preview" src="data:image/jpeg;base64,' + posterImage + '">'; sp.classList.add("filled"); $("pvText").textContent = ""; }
-  else { sp.classList.remove("filled"); sp.innerHTML = "POSTER<br>1200 × 600"; $("pvText").textContent = ""; }
-  $("pvEnds").textContent = $("ends").value.trim() ? "ENDS " + $("ends").value.trim().toUpperCase() : "";
+  const words = [$("title").value.trim(), $("prize").value.trim()].filter(Boolean).join("\n\n");
+  sp.hidden = !posterImage && !!words; $("pvText").textContent = posterImage ? "" : words;
+  if (posterImage) { sp.innerHTML = '<img alt="Poster preview" src="data:image/jpeg;base64,' + posterImage + '">'; sp.classList.add("filled"); }
+  else { sp.classList.remove("filled"); sp.innerHTML = "POSTER<br>1200 × 600"; }
+  $("pvEnds").textContent = $("ends").value.trim() ? "Ends " + $("ends").value.trim() : "";
   [sh, pill].forEach(e => e.classList.toggle("off", !on));
   const extra = [["slotFull", fullImage, "FULL SCREEN<br>1080 × 1920", "fullOn", "Full-screen banner preview"], ["slotOver", overImage, "GAME OVER BANNER<br>1200 × 300", "overOn", "Game over banner preview"]];
   extra.forEach(([id, image, label, sw, alt]) => {
@@ -404,44 +382,52 @@ $("save").addEventListener("click", async () => {
   $("save").disabled = false;
 });
 
-// ---- Players tab
-let players = [];
+// ---- Players tab: the leaderboard, joined with the phones that allowed notifications. One line per player.
+let ranks = null;
 function pshow(msg, cls) { const m = $("pmsg"); m.textContent = msg; m.className = "status " + (cls || ""); }
-function when(p) { return p.updated && p.updated.toDate ? p.updated.toDate().toLocaleString() : ""; }
 function cell(tr, text, cls) { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; tr.appendChild(td); return td; }
+function num(n) { return Number(n).toLocaleString("en-US"); }
+function ms(t) { return t && t.toMillis ? t.toMillis() : 0; }
+function away(r) { return r.seen ? Math.max(0, Math.floor((Date.now() - r.seen) / 86400000)) : null; }
+function ago(r) { const a = away(r); return a === null ? "" : a === 0 ? "Today" : a === 1 ? "Yesterday" : a < 60 ? a + " days ago" : new Date(r.seen).toLocaleDateString([], { dateStyle: "medium" }); }
+
+async function fetchRanks() {
+  const [sc, ph] = await Promise.all([getDocs(query(collection(db, "scores"), orderBy("best", "desc"), limit(500))), getDocs(query(collection(db, "phones"), orderBy("seen", "desc"), limit(1000)))]);
+  const phones = {}, by = {}; ph.docs.forEach(d => { phones[d.id] = d.data(); });
+  ranks = [];
+  sc.docs.forEach(d => {
+    const v = d.data(), key = v.pg || d.id, p = phones[d.id];
+    let r = by[key]; if (!r) { r = by[key] = { name: v.name, best: v.best, pick: false, seen: 0, tokenSeen: 0 }; ranks.push(r); }
+    r.seen = Math.max(r.seen, ms(v.updated), p ? ms(p.seen) : 0);
+    if (p && ms(p.seen) > r.tokenSeen) { r.token = p.token; r.tokenSeen = ms(p.seen); r.phone = d.id; }
+  });
+  ranks.forEach((r, i) => { r.rank = i + 1; r.up = ranks[i - 1]; });
+}
 
 function drawPlayers() {
-  const body = $("rows"); body.textContent = "";
-  players.forEach((p, i) => {
-    const tr = document.createElement("tr");
-    cell(tr, String(i + 1), "num"); cell(tr, p.name || ""); cell(tr, p.contact || ""); cell(tr, p.gamer || ""); cell(tr, p.promo === true ? "Yes" : "No");
-    cell(tr, String(p.best || 0), "num"); cell(tr, when(p));
-    const b = document.createElement("button"); b.className = "ghost small"; b.textContent = "Delete";
-    b.addEventListener("click", async () => {
-      if (b.textContent !== "Sure?") { b.textContent = "Sure?"; return; }
-      try { await deleteDoc(doc(db, "players", p.id)); players = players.filter(x => x.id !== p.id); drawPlayers(); pshow("Deleted.", "ok"); }
-      catch (err) { pshow("Could not delete: " + err.message, "warn"); }
-    });
-    cell(tr, "").appendChild(b);
+  const body = $("rows"), find = $("pfind").value.trim().toLowerCase(); body.textContent = "";
+  ranks.filter(r => !find || r.name.toLowerCase().includes(find)).forEach(r => {
+    const tr = document.createElement("tr"), when = new Date(r.seen);
+    cell(tr, "#" + r.rank, "num"); cell(tr, r.name); cell(tr, num(r.best), "num");
+    cell(tr, ago(r)).title = when.toLocaleString(); cell(tr, r.token ? "Allowed" : "No", r.token ? "ok" : "no");
     body.appendChild(tr);
   });
-  $("count").textContent = players.length === 0 ? "No players yet." : players.length + (players.length === 1 ? " player" : " players") + (players.length === 1000 ? " (first 1000 shown)" : "");
+  $("count").textContent = ranks.length === 0 ? "No players yet." : ranks.length + (ranks.length === 1 ? " player" : " players") + (ranks.length >= 500 ? " (best 500 shown)" : "");
 }
 
 async function loadPlayers() {
   pshow("Loading…", "");
-  try {
-    const snap = await getDocs(query(collection(db, "players"), orderBy("best", "desc"), limit(1000)));
-    players = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    drawPlayers(); pshow("", "");
-  } catch (err) { pshow("Could not load players: " + err.message, "warn"); }
+  try { await fetchRanks(); drawPlayers(); pshow("", ""); }
+  catch (err) { pshow("Could not load players: " + err.message, "warn"); }
 }
+$("pfind").addEventListener("input", () => { if (ranks) drawPlayers(); });
 
 // A spreadsheet treats a cell that starts with = + - or @ as a formula, so those get a leading apostrophe.
 function csvCell(v) { let s = String(v == null ? "" : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }
 $("csv").addEventListener("click", () => {
-  const lines = [["Rank", "Name", "Email or phone", "Play Games name", "News and offers", "Best score", "Last updated"].map(csvCell).join(",")];
-  players.forEach((p, i) => lines.push([i + 1, p.name, p.contact, p.gamer, p.promo === true ? "Yes" : "No", p.best || 0, when(p)].map(csvCell).join(",")));
+  if (!ranks) return;
+  const lines = [["Rank", "Name", "Best score", "Last played", "Notifications"].map(csvCell).join(",")];
+  ranks.forEach(r => lines.push([r.rank, r.name, r.best, new Date(r.seen).toLocaleString(), r.token ? "Allowed" : "No"].map(csvCell).join(",")));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv" }));
   a.download = "zoblocks-players.csv"; a.click(); URL.revokeObjectURL(a.href);
@@ -449,11 +435,10 @@ $("csv").addEventListener("click", () => {
 $("reload").addEventListener("click", loadPlayers);
 
 // ---- Notifications tab. Sending uses the owner's own Google sign-in, so no secret key is stored anywhere.
-let sendToken = "", tokenUntil = 0, armed = false, ranks = null;
+let sendToken = "", tokenUntil = 0, armed = false;
 const SAMPLE = { name: "Ravi", rank: "2", score: "14,200", rival: "Asha", rivalscore: "15,650", gap: "1,451", days: "3" };
 function nshow(msg, cls) { const m = $("nmsg"); m.textContent = msg; m.className = "status " + (cls || ""); }
 function fill(t, v) { return t.replace(/\{(\w+)\}/g, (all, k) => v[k] === undefined ? all : v[k]); }
-function num(n) { return Number(n).toLocaleString("en-US"); }
 function disarm() { armed = false; $("nSend").textContent = "Send"; $("nCancel").hidden = true; }
 function picked() { return (ranks || []).filter(r => r.show && r.pick && r.token); }
 
@@ -477,23 +462,11 @@ function ideas() {
   list.forEach(([t, m]) => { const b = document.createElement("button"); b.className = "ghost small"; b.textContent = t; b.addEventListener("click", () => { $("nTitle").value = t; $("nText").value = m; preview(); }); $("ideas").appendChild(b); });
 }
 
-// The leaderboard joined with the phones that allowed notifications. One line per player.
 async function loadRanks() {
   $("rCount").textContent = "Loading…";
-  try {
-    const [sc, ph] = await Promise.all([getDocs(query(collection(db, "scores"), orderBy("best", "desc"), limit(500))), getDocs(query(collection(db, "phones"), orderBy("seen", "desc"), limit(1000)))]);
-    const phones = {}; ph.docs.forEach(d => { phones[d.id] = d.data(); });
-    const by = {}; ranks = [];
-    sc.docs.forEach(d => {
-      const v = d.data(), key = v.pg || d.id, p = phones[d.id];
-      let r = by[key]; if (!r) { r = by[key] = { name: v.name, best: v.best, pick: false }; ranks.push(r); }
-      if (p && (!r.seen || p.seen.toMillis() > r.seen)) { r.token = p.token; r.seen = p.seen.toMillis(); r.phone = d.id; }
-    });
-    ranks.forEach((r, i) => { r.rank = i + 1; r.up = ranks[i - 1]; });
-    drawRanks(true); preview();
-  } catch (err) { $("rCount").textContent = "Could not load the leaderboard: " + err.message; }
+  try { await fetchRanks(); drawRanks(true); preview(); }
+  catch (err) { $("rCount").textContent = "Could not load the leaderboard: " + err.message; }
 }
-function away(r) { return r.seen ? Math.floor((Date.now() - r.seen) / 86400000) : null; }
 function words(r) { const u = r.up || ranks[1] || r; return { name: r.name, rank: r.rank, score: num(r.best), rival: u.name, rivalscore: num(u.best), gap: num(Math.max(1, u.best - r.best + 1)), days: Math.max(1, away(r) || 0) }; }
 function drawRanks(reset) {
   if (!ranks) return;
@@ -506,7 +479,7 @@ function drawRanks(reset) {
     if (!r.show) return;
     const tr = document.createElement("tr"), c = document.createElement("input"); c.type = "checkbox"; c.checked = r.pick; c.setAttribute("aria-label", "Send to " + r.name);
     c.addEventListener("change", () => { r.pick = c.checked; countRanks(without); preview(); });
-    cell(tr, "").appendChild(c); cell(tr, "#" + r.rank, "num"); cell(tr, r.name); cell(tr, num(r.best), "num"); const a = away(r); cell(tr, a === 0 ? "Today" : a === 1 ? "1 day ago" : a + " days ago");
+    cell(tr, "").appendChild(c); cell(tr, "#" + r.rank, "num"); cell(tr, r.name); cell(tr, num(r.best), "num"); cell(tr, ago(r));
     body.appendChild(tr);
   });
   countRanks(without);
@@ -528,7 +501,7 @@ async function push(where, title, body) {
   const token = await getSendToken();
   const r = await fetch("https://fcm.googleapis.com/v1/projects/zoblocks/messages:send", {
     method: "POST", headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify({ message: Object.assign({ notification: { title, body }, android: { ttl: "86400s", notification: { channel_id: "zoblocks", icon: "ic_stat_zoblocks", color: "#6b3df2" } } }, where) })
+    body: JSON.stringify({ message: Object.assign({ data: { title, body }, android: { priority: "HIGH", ttl: "86400s" } }, where) })
   });
   if (r.ok) return true;
   const out = await r.json().catch(() => ({}));
